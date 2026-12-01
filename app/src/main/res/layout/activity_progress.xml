@@ -19,7 +19,7 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
         app:cardBackgroundColor="@color/white"
         app:cardCornerRadius="16dp"
         app:cardElevation="2dp">
@@ -28,7 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -39,39 +39,62 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvCompletedTasks"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="@string/completed_tasks"
+                android:text="Completed Tasks: 0"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp" />
 
             <TextView
+                android:id="@+id/tvPendingTasks"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/pending_tasks"
+                android:text="Pending Tasks: 0"
                 android:textColor="@color/text_secondary"
                 android:textSize="16sp" />
 
             <ProgressBar
+                android:id="@+id/progressBarWeekly"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
                 android:layout_height="16dp"
-                android:layout_marginTop="20dp"
-                android:progress="66"
+                android:layout_marginTop="16dp"
+                android:progress="0"
                 android:progressTint="@color/primary" />
 
             <TextView
+                android:id="@+id/tvPercentage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
                 android:layout_marginTop="4dp"
-                android:text="66% Completed"
+                android:text="0% Completed"
                 android:textColor="@color/primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Category Status (Default Grid Adapter)"
+        android:textColor="@color/primary_dark"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <GridView
+        android:id="@+id/gridViewProgress"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp"
+        android:horizontalSpacing="8dp"
+        android:numColumns="2"
+        android:verticalSpacing="8dp" />
 
 </LinearLayout>

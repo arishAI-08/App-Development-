@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:title="Dashboard" />
+        <item
+            android:id="@+id/nav_tasks"
+            android:title="Task List" />
+        <item
+            android:id="@+id/nav_add_task"
+            android:title="Add New Task" />
+        <item
+            android:id="@+id/nav_progress"
+            android:title="Progress Tracker" />
+        <item
+            android:id="@+id/nav_profile"
+            android:title="User Profile" />
+        <item
+            android:id="@+id/nav_logout"
+            android:title="Logout" />
+    </group>
+</menu>

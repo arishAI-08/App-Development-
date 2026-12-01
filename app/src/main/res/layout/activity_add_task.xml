@@ -50,42 +50,18 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="@string/category_label"
+        android:text="Select Category (Default Spinner Adapter)"
         android:textColor="@color/primary_dark"
         android:textSize="14sp"
         android:textStyle="bold" />
 
-    <RadioGroup
-        android:id="@+id/rgCategory"
+    <Spinner
+        android:id="@+id/spinnerCategory"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="50dp"
         android:layout_marginTop="8dp"
-        android:orientation="horizontal">
-
-        <RadioButton
-            android:id="@+id/rbStudy"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true"
-            android:text="Study"
-            android:textColor="@color/text_primary" />
-
-        <RadioButton
-            android:id="@+id/rbWork"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="Work"
-            android:textColor="@color/text_primary" />
-
-        <RadioButton
-            android:id="@+id/rbPersonal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="Personal"
-            android:textColor="@color/text_primary" />
-    </RadioGroup>
+        android:background="@color/white"
+        android:padding="8dp" />
 
     <Button
         android:id="@+id/btnSaveTask"

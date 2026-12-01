@@ -2,19 +2,29 @@ package com.example.myapplication;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.cardview.widget.CardView;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
     private CardView cardTaskList, cardAddTask, cardReminders, cardCategories, cardProgress, cardProfile;
+    private DrawerLayout drawerLayout;
+    private Button btnOpenDrawer;
+    private NavigationView navigationView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,51 +43,71 @@ public class MainActivity extends AppCompatActivity {
         cardCategories = findViewById(R.id.cardCategories);
         cardProgress = findViewById(R.id.cardProgress);
         cardProfile = findViewById(R.id.cardProfile);
+        drawerLayout = findViewById(R.id.drawerLayout);
+        btnOpenDrawer = findViewById(R.id.btnOpenDrawer);
+        navigationView = findViewById(R.id.navigationView);
 
-        cardTaskList.setOnClickListener(new View.OnClickListener() {
+        btnOpenDrawer.setOnClickListener(v -> drawerLayout.openDrawer(GravityCompat.START));
+
+        navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, TaskListActivity.class);
-                startActivity(intent);
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                int id = item.getItemId();
+                drawerLayout.closeDrawers();
+                if (id == R.id.nav_dashboard) {
+                    return true;
+                } else if (id == R.id.nav_tasks) {
+                    startActivity(new Intent(MainActivity.this, TaskListActivity.class));
+                    return true;
+                } else if (id == R.id.nav_add_task) {
+                    startActivity(new Intent(MainActivity.this, AddTaskActivity.class));
+                    return true;
+                } else if (id == R.id.nav_progress) {
+                    startActivity(new Intent(MainActivity.this, ProgressActivity.class));
+                    return true;
+                } else if (id == R.id.nav_profile) {
+                    startActivity(new Intent(MainActivity.this, ProfileActivity.class));
+                    return true;
+                } else if (id == R.id.nav_logout) {
+                    finishAffinity();
+                    return true;
+                }
+                return false;
             }
         });
 
-        cardAddTask.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, AddTaskActivity.class);
-                startActivity(intent);
-            }
+        cardTaskList.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, TaskListActivity.class);
+            startActivity(intent);
         });
 
-        cardReminders.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Reminders: Notifications active for upcoming tasks", Toast.LENGTH_SHORT).show();
-            }
+        cardAddTask.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AddTaskActivity.class);
+            startActivity(intent);
         });
 
-        cardCategories.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Categories: Work, Study, Personal", Toast.LENGTH_SHORT).show();
-            }
+        cardReminders.setOnClickListener(v -> {
+            new AlertDialog.Builder(MainActivity.this)
+                    .setTitle("Task Reminders")
+                    .setMessage("🔔 Active Notifications:\n\n• Mobile App Design Due Tomorrow\n• Database Setup Due in 3 Days\n\nNotifications are fully active and scheduled!")
+                    .setIcon(android.R.drawable.ic_lock_idle_alarm)
+                    .setPositiveButton("OK", null)
+                    .show();
         });
 
-        cardProgress.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, ProgressActivity.class);
-                startActivity(intent);
-            }
+        cardCategories.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, CustomListActivity.class);
+            startActivity(intent);
         });
 
-        cardProfile.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, ProfileActivity.class);
-                startActivity(intent);
-            }
+        cardProgress.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ProgressActivity.class);
+            startActivity(intent);
+        });
+
+        cardProfile.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ProfileActivity.class);
+            startActivity(intent);
         });
     }
 }
