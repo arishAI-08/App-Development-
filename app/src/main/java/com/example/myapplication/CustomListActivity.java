@@ -9,30 +9,25 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class CustomListActivity extends AppCompatActivity {
-
     int[] imgId = {
             R.drawable.ic_launcher_foreground,
             R.drawable.ic_launcher_foreground,
             R.drawable.ic_launcher_foreground
     };
-
     String[] itemName = {
             "Work Tasks",
             "Study Tasks",
             "Personal Tasks"
     };
-
     String[] itemDesc = {
             "Manage office and project deliverables",
             "University assignments and learning goals",
             "Daily errands and personal notes"
     };
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_custom_list);
-
         CustomListAdapter adapter = new CustomListAdapter(this, imgId, itemName, itemDesc);
         ListView list = findViewById(R.id.list);
         list.setAdapter(adapter);

@@ -46,7 +46,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         holder.cbTaskCompleted.setOnCheckedChangeListener((buttonView, isChecked) -> task.setCompleted(isChecked));
 
-        // 1. Contextual Action Mode (CAB) on Long-Press
+        // 1. Contextual Action Mode (CAB) on Long-Press of task card
         holder.itemView.setOnLongClickListener(v -> {
             ActionMode.Callback actionModeCallback = new ActionMode.Callback() {
                 @Override
@@ -91,7 +91,16 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             return true;
         });
 
-        // Popup Menu on Edit Button click with functional Details and Edit dialogs
+        // 2. Floating Context Menu via Context Button on card
+        holder.btnContextMenu.setOnCreateContextMenuListener((menu, v, menuInfo) -> {
+            menu.setHeaderTitle("Floating Context Menu");
+            menu.add(0, 201, 0, "Context: Edit (" + task.getTitle() + ")");
+            menu.add(0, 202, 1, "Context: Delete");
+            menu.add(0, 203, 2, "Context: Mark Completed");
+        });
+        holder.btnContextMenu.setOnClickListener(v -> v.showContextMenu());
+
+        // 3. Popup Menu on Edit Button click
         holder.btnEditTask.setOnClickListener(v -> {
             PopupMenu popupMenu = new PopupMenu(v.getContext(), v);
             popupMenu.getMenu().add("Task Details");
@@ -155,7 +164,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     public static class TaskViewHolder extends RecyclerView.ViewHolder {
         TextView tvTaskTitle, tvTaskDesc, tvTaskCategory;
         CheckBox cbTaskCompleted;
-        Button btnEditTask, btnDeleteTask;
+        Button btnContextMenu, btnEditTask, btnDeleteTask;
 
         public TaskViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -163,6 +172,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             tvTaskDesc = itemView.findViewById(R.id.tvTaskDesc);
             tvTaskCategory = itemView.findViewById(R.id.tvTaskCategory);
             cbTaskCompleted = itemView.findViewById(R.id.cbTaskCompleted);
+            btnContextMenu = itemView.findViewById(R.id.btnContextMenu);
             btnEditTask = itemView.findViewById(R.id.btnEditTask);
             btnDeleteTask = itemView.findViewById(R.id.btnDeleteTask);
         }

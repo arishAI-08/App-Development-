@@ -18,14 +18,11 @@ import androidx.cardview.widget.CardView;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.google.android.material.navigation.NavigationView;
-
 public class MainActivity extends AppCompatActivity {
-
     private CardView cardTaskList, cardAddTask, cardReminders, cardCategories, cardProgress, cardProfile;
     private DrawerLayout drawerLayout;
     private Button btnOpenDrawer;
     private NavigationView navigationView;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,7 +33,6 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
         cardTaskList = findViewById(R.id.cardTaskList);
         cardAddTask = findViewById(R.id.cardAddTask);
         cardReminders = findViewById(R.id.cardReminders);
